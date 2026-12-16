@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MaxiStatsBoost</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#081321;color:white;font-family:Arial;padding:20px}
+.app{max-width:480px;margin:auto}
+h1{text-align:center;color:#39aaff}
+.sub{text-align:center;color:#9eb4cc}
+.card{background:#12243a;border:1px solid #294361;border-radius:17px;padding:17px;margin:14px 0}
+button,select,input{font:inherit}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.services button{padding:13px 3px;background:#1a304a;color:white;border:1px solid #35516f;border-radius:12px}
+button.active{background:#087de5;border-color:#42baff}
+label{display:block;margin:15px 0 7px;color:#c9d9eb;font-size:14px}
+input[type=number],select{width:100%;padding:12px;border-radius:9px;background:#091729;color:white;border:1px solid #45617e}
+input[type=range]{width:100%;accent-color:#2196ff}
+.value{color:#55c2ff;font-weight:bold}
+.price{background:#092440;border:1px solid #2478bd;border-radius:13px;padding:15px;margin-top:18px}
+.big{font-size:30px;color:#54e4a4;font-weight:bold;margin:10px 0}
+.line{display:flex;justify-content:space-between;margin:9px 0;font-size:13px;gap:8px}
+.mainbtn{width:100%;padding:15px;background:#087de5;color:white;border:0;border-radius:12px;font-weight:bold;margin-top:15px}
+.small{font-size:11px;color:#9eb4cc;margin-top:6px}
+.hidden{display:none}
+#summary{white-space:pre-line;line-height:1.7}
+.emoji{display:flex;flex-wrap:wrap;gap:9px}
+.emoji button{background:#203b58;border:1px solid #46617e;border-radius:9px;padding:8px}
+.emoji button.active{background:#087de5}
+</style>
+</head>
+<body>
+<main class="app">
+<h1>MAXISTATS BOOST 🚀</h1>
+<p class="sub">Ton calculateur de boost Telegram</p>
+
+<div class="services">
+<button class="active" onclick="service('views',this)">👁️ Vues</button>
+<button onclick="service('reactions',this)">❤️ Réactions</button>
+<button onclick="service('members',this)">👥 Abonnés</button>
+</div>
+
+<section class="card">
+<h3 id="heading">Vues par publication</h3>
+
+<div id="normal">
+<label>Quantité par publication <span class="value" id="qv"></span></label>
+<input id="qty" type="number" min="1000" step="100" value="1000">
+
+<label>Publications par jour <span class="value" id="pv">5</span></label>
+<input id="posts" type="range" min="1" max="20" value="5">
+</div>
+
+<div id="members" class="hidden">
+<label>Abonnés par jour</label>
+<input id="memberQty" type="number" min="10" value="50">
+</div>
+
+<div id="duration">
+<label>Durée (jours) <span class="value" id="dv">30</span></label>
+<input id="days" type="range" min="10" max="90" value="30">
+</div>
+
+<div id="speedFields">
+<label>Vitesse de livraison : <span class="value" id="sv">0</span> secondes</label>
+<input id="speed" type="range" min="0" max="300" value="0">
+<p class="small">0 seconde = livraison instantanée.</p>
+<div class="price">
+<div class="line"><span>Temps de livraison</span><strong id="delivery">Instantané</strong></div>
+</div>
+</div>
+
+<div id="randomFields">
+<label>Randomisation : <span class="value" id="rv">0%</span></label>
+<input id="random" type="range" min="0" max="100" value="0">
+</div>
+
+<div id="reactionExtra" class="hidden">
+<label>Stratégie de réactions</label>
+<select id="strategy">
+<option>Mix positif</option>
+<option>Liste personnalisée</option>
+<option>Réactions disponibles du canal</option>
+</select>
+<label>Choisir les emojis</label>
+<div class="emoji" id="emojis">
+<button onclick="emoji(this)">❤️</button>
+<button onclick="emoji(this)">🔥</button>
+<button onclick="emoji(this)">👍</button>
+<button onclick="emoji(this)">😍</button>
+<button onclick="emoji(this)">👏</button>
+<button onclick="emoji(this)">⚽</button>
+<button onclick="emoji(this)">💯</button>
+<button onclick="emoji(this)">😂</button>
+<button onclick="emoji(this)">🎉</button>
+<button onclick="emoji(this)">🙏</button>
+</div>
+<label><input type="checkbox" id="dominance"> Dominance d'une réaction</label>
+</div>
+
+<div id="memberNotice" class="small hidden">
+Les abonnements durent toute la période choisie.
+Minimum : 10 abonnés par jour et 3 jours.
+</div>
+
+<div class="price">
+<div class="small">TON PRIX CLIENT — COEFFICIENT ×13</div>
+<div class="big" id="total">0,00 €</div>
+<div class="line"><span>Quantité totale</span><strong id="totalQty">0</strong></div>
+<div class="line"><span>Prix fournisseur</span><strong id="basePrice">0</strong></div>
+<div class="line"><span>Durée</span><strong id="durationResult">30 jours</strong></div>
+</div>
+
+<label>Lien de ton canal Telegram</label>
+<input id="channel" placeholder="https://t.me/moncanal">
+
+<button class="mainbtn" onclick="showSummary()">Continuer</button>
+</section>
+
+<section class="card hidden" id="summaryCard">
+<h3>📋 Récapitulatif</h3>
+<div id="summary"></div>
+<button class="mainbtn" onclick="contact()">Contacter @maxistat</button>
+<button class="mainbtn" onclick="document.getElementById('summaryCard').classList.add('hidden')">Modifier</button>
+<p class="small">Aucun paiement automatique. Contacte MaxiStats pour commander.</p>
+</section>
+</main>
+
+<script>
+const FX=0.934523;
+const MULT=13;
+const rates={views:0.059,reactions:0.15,members:0.004};
+let current='views';
+
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('fr-FR',{
+ style:'currency',currency:'EUR'
+}).format(n);
+
+function service(s,b){
+ current=s;
+ document.querySelectorAll('.services button').forEach(x=>x.classList.remove('active'));
+ b.classList.add('active');
+
+ $('heading').textContent={
+ views:'Vues par publication',
+ reactions:'Réactions par publication',
+ members:'Abonnés par jour'
+ }[s];
+
+ $('normal').classList.toggle('hidden',s==='members');
+ $('members').classList.toggle('hidden',s!=='members');
+ $('speedFields').classList.toggle('hidden',s==='members');
+ $('randomFields').classList.toggle('hidden',s==='members');
+ $('reactionExtra').classList.toggle('hidden',s!=='reactions');
+ $('memberNotice').classList.toggle('hidden',s!=='members');
+ $('duration').querySelector('input').min=s==='members'?3:10;
+ $('days').value=s==='members'?30:30;
+ $('duration').querySelector('label').innerHTML='Durée (jours) <span class="value" id="dv">30</span>';
+ calculate();
+}
+
+function calculate(){
+ let days=+$('days').value;
+ let posts=+$('posts').value;
+ let speed=+$('speed').value;
+ let qty=0,base=0,unit=0,delivery='Instantané';
+
+ if(current==='views'){
+ qty=+$('qty').value*posts*days;
+ base=qty/1000*rates.views;
+ unit=rates.views;
+ }else if(current==='reactions'){
+ qty=+$('qty').value*posts*days;
+ base=qty/1000*rates.reactions;
+ unit=rates.reactions;
+ }else{
+ qty=+$('memberQty').value*days;
+ base=qty*rates.members;
+ unit=rates.members;
+ }
+
+ let total=base*MULT*FX;
+ let seconds=+$('speed').value;
+
+ if(current!=='members' && seconds>0){
+ let perPost=+$('qty').value;
+ let totalSeconds=perPost*seconds;
+ delivery=seconds+' s par '+(current==='views'?'vue':'réaction');
+ if(totalSeconds>=3600){
+ delivery+=' · '+Math.floor(totalSeconds/3600)+' h '+Math.floor(totalSeconds%3600/60)+' min par publication';
+ }else{
+ delivery+=' · '+Math.floor(totalSeconds/60)+' min '+totalSeconds%60+' s par publication';
+ }
+ }
+
+ $('qv').textContent=$('qty').value;
+ $('pv').textContent=posts;
+ $('dv').textContent=days;
+ $('sv').textContent=seconds;
+ $('rv').textContent=$('random').value+'%';
+ $('delivery').textContent=delivery;
+ $('total').textContent=money(total);
+ $('totalQty').textContent=qty.toLocaleString('fr-FR');
+ $('basePrice').textContent=money(base*FX);
+ $('durationResult').textContent=days+' jours';
+
+ return {qty,base,total,days,posts,delivery};
+}
+
+function emoji(b){b.classList.toggle('active')}
+
+function showSummary(){
+ let r=calculate();
+ let name={views:'Vues',reactions:'Réactions',members:'Abonnés'}[current];
+ let extra=current==='reactions'?
+ '\nStratégie : '+$('strategy').value+
+ '\nEmojis : '+[...document.querySelectorAll('.emoji .active')].map(x=>x.textContent).join(' ')+
+ '\nDominance : '+($('dominance').checked?'Oui':'Non'):'';
+
+ $('summary').textContent=
+ 'MAXISTATSBOOST 🚀\n\nService : '+name+
+ '\nQuantité totale : '+r.qty.toLocaleString('fr-FR')+
+ '\nPublications par jour : '+(current==='members'?'Sans objet':r.posts)+
+ '\nDurée : '+r.days+' jours'+
+ '\nLivraison : '+r.delivery+
+ '\nRandomisation : '+(current==='members'?'Sans objet':$('random').value+'%')+
+ extra+
+ '\nCanal : '+($('channel').value||'Non renseigné')+
+ '\n\nPRIX CLIENT : '+money(r.total)+
+ '\nCoefficient appliqué : ×13';
+
+ $('summaryCard').classList.remove('hidden');
+ $('summaryCard').scrollIntoView({behavior:'smooth'});
+}
+
+function contact(){
+ window.open('https://t.me/maxistat','_blank');
+}
+
+document.querySelectorAll('input').forEach(x=>x.addEventListener('input',calculate));
+calculate();
+</script>
+</body>
+</html>
