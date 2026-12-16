@@ -56,6 +56,42 @@ select{width:100%;background:#081526;border:1px solid #355274;color:white;paddin
 .summary-item strong{display:block;color:#fff;font-size:15px;font-weight:900;margin-top:4px;overflow-wrap:anywhere}
 .summary-note{font-size:12px;line-height:1.55;color:#9eb3cd;margin:14px 2px 0}
 @media(max-width:370px){.hero h1{font-size:27px}.pill{font-size:9px}.summary-price strong{font-size:32px}}
+
+.mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 2px 22px}
+.mode-btn{border:1px solid #355274;background:#0d1b2e;color:#c8d8ec;border-radius:14px;padding:14px 9px;font-weight:900;font-size:13px;cursor:pointer}
+.mode-btn.active{background:linear-gradient(120deg,#1767db,#278cff);border-color:#48a4ff;color:#fff;box-shadow:0 8px 22px #1673ed30}
+.instant-intro{margin:0 2px 18px}
+.instant-intro h2{font-size:27px;line-height:1.12;margin:6px 0;font-weight:950}
+.instant-intro p{color:var(--muted);margin:0;font-size:13px}
+.instant-services{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+.instant-service{border:1px solid var(--line);border-radius:15px;background:#102039;color:white;padding:13px 5px;font-weight:850;font-size:13px;cursor:pointer}
+.instant-service.active{border-color:#2785ff;background:linear-gradient(150deg,#17477b,#102844);box-shadow:0 0 0 1px #2785ff inset}
+.instant-service .emoji{font-size:23px}
+.instant-field{margin:17px 0}
+.instant-field label{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#d4e1f2;font-size:13px;font-weight:800;margin-bottom:9px}
+.instant-field label b{color:var(--cyan)}
+.instant-qty{display:flex;align-items:center;gap:9px}
+.instant-qty button{width:43px;height:44px;border-radius:12px;border:1px solid #3a587c;background:#1a304d;color:#fff;font-size:22px;font-weight:800}
+.instant-qty input{width:100%;min-width:0;text-align:center;background:#081526;color:#fff;border:1px solid #3a587c;border-radius:12px;padding:11px;font-size:18px;font-weight:900}
+.speed-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.speed-option{border:1px solid #3a4b64;background:#0a192b;color:#d5e0ee;border-radius:12px;padding:12px 4px;font-size:13px;font-weight:800;cursor:pointer}
+.speed-option.active{background:#2865e8;border-color:#4389ff;color:white;box-shadow:0 4px 12px #2865e833}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#0a192b;border:1px solid #2a405d;border-radius:13px;padding:12px 14px}
+.toggle-row span{font-size:13px;font-weight:800;color:#e3edf9}
+.toggle{border:0;border-radius:20px;padding:7px 13px;background:#34445b;color:#dce7f5;font-weight:900;min-width:62px}
+.toggle.on{background:#1673ed;color:white}
+.instant-emoji-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;background:#0a192b;border:1px solid #2b4565;border-radius:15px;padding:10px}
+.instant-emoji{border:1px solid transparent;background:transparent;border-radius:10px;padding:8px 2px;font-size:22px;filter:grayscale(1);cursor:pointer}
+.instant-emoji.active{filter:none;background:#17375e;border-color:#2785ff;box-shadow:0 0 0 1px #2785ff inset}
+.discount-banner{border:1px solid #267d67;background:linear-gradient(120deg,#103b38,#102b37);border-radius:14px;padding:12px 14px;color:#c5ffeb;font-size:12px;font-weight:800;margin-top:12px}
+.instant-total{background:linear-gradient(135deg,#102d4c,#0b1b30);border:1px solid #3471a9;border-radius:17px;padding:17px;margin-top:18px}
+.instant-total .amount{font-size:37px;line-height:1.2;font-weight:950;color:var(--green);margin:6px 0 12px}
+.instant-total .line{display:flex;justify-content:space-between;gap:10px;color:#b9cce3;font-size:12px;margin:8px 0}
+.instant-total .line strong{color:white;text-align:right}
+.instant-summary{background:#091729;border:1px solid #294363;border-radius:15px;padding:15px;margin-top:14px}
+.instant-summary h3{margin:0 0 12px;font-size:17px}
+@media(max-width:370px){.speed-grid{grid-template-columns:repeat(3,1fr)}.instant-emoji-grid{grid-template-columns:repeat(5,1fr)}}
+
 </style>
 </head>
 <body>
@@ -64,6 +100,12 @@ select{width:100%;background:#081526;border:1px solid #355274;color:white;paddin
   <div class="brand">MAXI<span>STATS</span> BOOST 🚀</div>
   <div class="pill">SIMULATION</div>
 </header>
+
+<nav class="mode-switch" aria-label="Type de commande">
+  <button type="button" class="mode-btn active" id="programmedTab">📅 Commande au long terme</button>
+  <button type="button" class="mode-btn" id="instantTab">⚡ Commande instantanée</button>
+</nav>
+<div id="programmedMode">
 
 <section class="hero">
   <div class="eyebrow">Simple · Rapide · Instantané</div>
@@ -176,6 +218,108 @@ select{width:100%;background:#081526;border:1px solid #355274;color:white;paddin
   <button class="btn" id="contact" type="button">Contacter MaxiStats</button>
   <button class="btn secondary" id="edit" type="button">← Modifier ma simulation</button>
 </section>
+
+</div>
+<section id="instantMode" class="hidden">
+  <div class="instant-intro">
+    <div class="eyebrow">MAXISTATSBOOST · COMMANDE EXPRESS</div>
+    <h2>Configure ta commande<br>instantanée.</h2>
+    <p>Choisis ton service, ta quantité et ta vitesse de livraison. Ton tarif s'actualise en direct.</p>
+  </div>
+
+  <div class="instant-services">
+    <button type="button" class="instant-service active" data-instant-service="views"><span class="emoji">👁️</span>Vues</button>
+    <button type="button" class="instant-service" data-instant-service="reactions"><span class="emoji">❤️</span>Réactions</button>
+    <button type="button" class="instant-service" data-instant-service="members"><span class="emoji">👥</span>Abonnés</button>
+  </div>
+
+  <section class="card">
+    <h2 id="instantServiceTitle">Paramètres des vues</h2>
+    <div class="instant-field">
+      <label for="instantQuantity">Quantité totale <b id="instantQuantityLabel">1 000 vues</b></label>
+      <div class="instant-qty">
+        <button type="button" id="instantMinus" aria-label="Diminuer">−</button>
+        <input id="instantQuantity" type="number" min="100" step="100" value="1000" inputmode="numeric">
+        <button type="button" id="instantPlus" aria-label="Augmenter">+</button>
+      </div>
+      <div class="small">Tarif calculé au prorata, selon la quantité choisie.</div>
+    </div>
+
+    <div id="instantReactionSettings" class="hidden">
+      <div class="instant-field">
+        <label>Sélectionne les réactions <b><span id="instantSelectedCount">0</span>/11</b></label>
+        <div class="instant-emoji-grid" id="instantEmojiGrid">
+          <button type="button" class="instant-emoji">👍</button><button type="button" class="instant-emoji">👎</button><button type="button" class="instant-emoji">❤️</button><button type="button" class="instant-emoji">🔥</button><button type="button" class="instant-emoji">🥰</button><button type="button" class="instant-emoji">👏</button>
+          <button type="button" class="instant-emoji">😁</button><button type="button" class="instant-emoji">🤔</button><button type="button" class="instant-emoji">🤯</button><button type="button" class="instant-emoji">😱</button><button type="button" class="instant-emoji">🤬</button><button type="button" class="instant-emoji">😢</button>
+          <button type="button" class="instant-emoji">🎉</button><button type="button" class="instant-emoji">🤩</button><button type="button" class="instant-emoji">🤮</button><button type="button" class="instant-emoji">💩</button><button type="button" class="instant-emoji">🙏</button><button type="button" class="instant-emoji">👌</button>
+          <button type="button" class="instant-emoji">🕊️</button><button type="button" class="instant-emoji">🤡</button><button type="button" class="instant-emoji">🥱</button><button type="button" class="instant-emoji">🤝</button><button type="button" class="instant-emoji">😍</button><button type="button" class="instant-emoji">🐳</button>
+        </div>
+        <div class="small">Maximum 11 réactions différentes · Minimum total : 10 réactions.</div>
+      </div>
+    </div>
+
+    <div class="instant-field">
+      <label>Vitesse de livraison</label>
+      <div class="speed-grid" id="instantSpeedGrid">
+        <button type="button" class="speed-option" data-speed="Instant">Instant</button>
+        <button type="button" class="speed-option" data-speed="5 min">5 min</button>
+        <button type="button" class="speed-option active" data-speed="10 min">10 min</button>
+        <button type="button" class="speed-option" data-speed="30 min">30 min</button>
+        <button type="button" class="speed-option" data-speed="1 h">1 h</button>
+        <button type="button" class="speed-option" data-speed="2 h">2 h</button>
+        <button type="button" class="speed-option" data-speed="6 h">6 h</button>
+        <button type="button" class="speed-option" data-speed="12 h">12 h</button>
+        <button type="button" class="speed-option" data-speed="Personnalisé">Custom</button>
+      </div>
+      <div class="small">La vitesse choisie ne modifie pas le prix.</div>
+    </div>
+
+    <div class="instant-field">
+      <div class="toggle-row">
+        <span>Quantités aléatoires</span>
+        <button type="button" class="toggle" id="instantRandom" aria-pressed="false">OFF</button>
+      </div>
+      <div class="small">Option disponible pour les vues et les réactions.</div>
+    </div>
+
+    <div class="discount-banner" id="instantDiscountHint">🎁 Offre automatique : −15 % dès 5 000 unités et −35 % dès 10 000.</div>
+
+    <div class="instant-total">
+      <div class="small">PRIX FINAL ESTIMÉ</div>
+      <div class="amount" id="instantTotal">5,00 €</div>
+      <div class="line"><span>Prix avant réduction</span><strong id="instantBefore">5,00 €</strong></div>
+      <div class="line"><span>Réduction appliquée</span><strong id="instantDiscount">0 % · 0,00 €</strong></div>
+      <div class="line"><span>Quantité totale</span><strong id="instantVolume">1 000 vues</strong></div>
+      <div class="line"><span>Tarif de base</span><strong id="instantUnit">5,00 € / 1 000</strong></div>
+      <div class="line"><span>Vitesse</span><strong id="instantSpeedText">10 min</strong></div>
+    </div>
+    <button type="button" class="btn" id="instantContinue">Voir mon récapitulatif →</button>
+  </section>
+
+  <section class="card hidden" id="instantSummaryCard">
+    <div class="summary-head">
+      <div class="summary-kicker">MAXISTATSBOOST · COMMANDE INSTANTANÉE</div>
+      <h2>Ton récapitulatif<br>est prêt.</h2>
+    </div>
+    <div class="summary-price">
+      <span>PRIX FINAL</span>
+      <strong id="instantSummaryTotal">—</strong>
+    </div>
+    <div class="summary-grid">
+      <div class="summary-item"><span>Service</span><strong id="instantSummaryService">—</strong></div>
+      <div class="summary-item"><span>Quantité</span><strong id="instantSummaryQty">—</strong></div>
+      <div class="summary-item"><span>Vitesse</span><strong id="instantSummarySpeed">—</strong></div>
+      <div class="summary-item"><span>Quantités aléatoires</span><strong id="instantSummaryRandom">—</strong></div>
+      <div class="summary-item"><span>Réduction</span><strong id="instantSummaryDiscount">—</strong></div>
+      <div class="summary-item"><span>Économie</span><strong id="instantSummarySaving">—</strong></div>
+      <div class="summary-item hidden" id="instantSummaryEmojisBox"><span>Réactions choisies</span><strong id="instantSummaryEmojis">—</strong></div>
+    </div>
+    <p class="summary-note">Simulation indicative uniquement. Aucun paiement ni lancement automatique de commande n'est effectué dans cette application.</p>
+    <button type="button" class="btn" id="instantContact">Contacter MaxiStats</button>
+    <button type="button" class="btn secondary" id="instantEdit">← Modifier ma commande</button>
+  </section>
+</section>
+
 </main>
 
 <script>
@@ -244,6 +388,87 @@ $('edit').addEventListener('click',()=>{
 });
 $('contact').addEventListener('click',()=>window.open('https://t.me/maxistat','_blank'));
 calc();
+
+const instantPrices={views:5,reactions:25,members:15};
+const instantNames={views:'Vues',reactions:'Réactions',members:'Abonnés'};
+let instantService='views',instantSpeed='10 min',instantRandom=false;
+const instantEur=v=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(v);
+const instantQty=()=>Math.max(0,Number($('instantQuantity').value)||0);
+const instantEmojis=()=>[...$('instantEmojiGrid').querySelectorAll('.active')].map(b=>b.textContent);
+function updateInstant(){
+  const q=instantQty(),rate=instantPrices[instantService],before=q/1000*rate;
+  const discount=q>=10000?.35:q>=5000?.15:0;
+  const saving=before*discount,total=before-saving;
+  const unit=instantEur(rate)+' / 1 000';
+  $('instantQuantityLabel').textContent=q.toLocaleString('fr-FR')+' '+instantNames[instantService].toLowerCase();
+  $('instantTotal').textContent=instantEur(total);
+  $('instantBefore').textContent=instantEur(before);
+  $('instantDiscount').textContent=Math.round(discount*100)+' % · −'+instantEur(saving);
+  $('instantVolume').textContent=q.toLocaleString('fr-FR')+' '+instantNames[instantService].toLowerCase();
+  $('instantUnit').textContent=unit;
+  $('instantSpeedText').textContent=instantSpeed;
+  $('instantSelectedCount').textContent=instantEmojis().length;
+  $('instantReactionSettings').classList.toggle('hidden',instantService!=='reactions');
+  $('instantRandom').classList.toggle('on',instantRandom);
+  $('instantRandom').textContent=instantRandom?'ON':'OFF';
+  $('instantRandom').setAttribute('aria-pressed',String(instantRandom));
+  $('instantDiscountHint').textContent=discount===.35?'🔥 Offre −35 % activée : tu économises '+instantEur(saving)+'.':discount===.15?'🎁 Offre −15 % activée : tu économises '+instantEur(saving)+'.':'🎁 Offre automatique : −15 % dès 5 000 unités et −35 % dès 10 000.';
+  return {q,rate,before,discount,saving,total};
+}
+function setInstantService(s){
+  instantService=s;
+  document.querySelectorAll('.instant-service').forEach(b=>b.classList.toggle('active',b.dataset.instantService===s));
+  $('instantServiceTitle').textContent='Paramètres des '+instantNames[s].toLowerCase();
+  $('instantQuantity').value=s==='reactions'?1000:1000;
+  $('instantQuantity').min=s==='reactions'?10:100;
+  $('instantQuantity').step=s==='reactions'?10:100;
+  $('instantRandom').parentElement.parentElement.classList.toggle('hidden',s==='members');
+  updateInstant();
+}
+document.querySelectorAll('.instant-service').forEach(b=>b.addEventListener('click',()=>setInstantService(b.dataset.instantService)));
+$('instantQuantity').addEventListener('input',updateInstant);
+$('instantMinus').addEventListener('click',()=>{$('instantQuantity').value=Math.max(Number($('instantQuantity').min)||0,instantQty()-Number($('instantQuantity').step)||100);updateInstant()});
+$('instantPlus').addEventListener('click',()=>{$('instantQuantity').value=instantQty()+(Number($('instantQuantity').step)||100);updateInstant()});
+$('instantSpeedGrid').querySelectorAll('[data-speed]').forEach(b=>b.addEventListener('click',()=>{instantSpeed=b.dataset.speed;$('instantSpeedGrid').querySelectorAll('[data-speed]').forEach(x=>x.classList.toggle('active',x===b));updateInstant()}));
+$('instantRandom').addEventListener('click',()=>{instantRandom=!instantRandom;updateInstant()});
+$('instantEmojiGrid').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+  if(!b.classList.contains('active')&&instantEmojis().length>=11)return;
+  b.classList.toggle('active');updateInstant();
+}));
+$('programmedTab').addEventListener('click',()=>{
+  $('programmedTab').classList.add('active');$('instantTab').classList.remove('active');
+  $('programmedMode').classList.remove('hidden');$('instantMode').classList.add('hidden');
+});
+$('instantTab').addEventListener('click',()=>{
+  $('instantTab').classList.add('active');$('programmedTab').classList.remove('active');
+  $('programmedMode').classList.add('hidden');$('instantMode').classList.remove('hidden');
+  $('instantSummaryCard').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+$('instantContinue').addEventListener('click',()=>{
+  const r=updateInstant(),emojis=instantEmojis();
+  if(instantService==='reactions'&&r.q<10){$('instantQuantity').value=10;updateInstant();return;}
+  $('instantSummaryTotal').textContent=instantEur(r.total);
+  $('instantSummaryService').textContent='Boost '+instantNames[instantService].toLowerCase();
+  $('instantSummaryQty').textContent=r.q.toLocaleString('fr-FR')+' '+instantNames[instantService].toLowerCase();
+  $('instantSummarySpeed').textContent=instantSpeed;
+  $('instantSummaryRandom').textContent=instantService==='members'?'Non disponible':instantRandom?'Activées':'Désactivées';
+  $('instantSummaryDiscount').textContent=Math.round(r.discount*100)+' %';
+  $('instantSummarySaving').textContent=instantEur(r.saving);
+  $('instantSummaryEmojisBox').classList.toggle('hidden',instantService!=='reactions');
+  $('instantSummaryEmojis').textContent=emojis.join(' ')||'Aucune sélection';
+  $('instantSummaryCard').classList.remove('hidden');
+  $('instantMode').querySelector('.card').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+$('instantEdit').addEventListener('click',()=>{
+  $('instantSummaryCard').classList.add('hidden');
+  $('instantMode').querySelector('.card').classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+$('instantContact').addEventListener('click',()=>window.open('https://t.me/maxistat','_blank'));
+updateInstant();
+
 </script>
 </body>
 </html>
